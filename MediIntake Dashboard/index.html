@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedIntake Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Top Header -->
+        <header class="top-header animate-slide-down glass">
+            <div class="header-left">
+                <div class="logo magnetic">
+                    <i class="fa-solid fa-heart-pulse pulse-icon"></i>
+                    <h1>MedIntake</h1>
+                </div>
+                <span class="subtitle">Patient Pre-Visit Triage & Brief Generator</span>
+            </div>
+            
+            <div class="header-right">
+                <button class="theme-toggle btn-ripple magnetic" id="theme-toggle" aria-label="Toggle Dark Mode" data-tooltip="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <div class="date-display glow-card" data-tooltip="Current Date & Time">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="current-date">July 19, 2026</span>
+                    <div class="divider"></div>
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="live-clock">14:08 PM</span>
+                </div>
+                
+                <div class="notification-icon magnetic" data-tooltip="3 Unread Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge badge-pulse">3</span>
+                </div>
+                
+                <div class="doctor-profile btn-ripple glow-card magnetic" data-tooltip="Profile Settings">
+                    <img src="https://ui-avatars.com/api/?name=Dr.+Sharma&background=0ea5e9&color=fff&bold=true" alt="Dr. Sharma">
+                    <div class="profile-info">
+                        <span class="dr-name">Dr. Sharma</span>
+                        <span class="dr-role">Chief Physician</span>
+                    </div>
+                </div>
+                
+                <button id="logout-btn" class="theme-toggle btn-ripple magnetic" aria-label="Logout" data-tooltip="Logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="welcome-section stagger-1">
+                <h2 id="greeting">Good Afternoon, Dr. Sharma</h2>
+                <p>Here's your triage overview for today.</p>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-cards stagger-2">
+                <div class="card glass glow-card float-anim">
+                    <div class="card-icon blue-bg magnetic">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Today's Patients</h3>
+                        <div class="card-value skeleton" id="today-patients">0</div>
+                        <p class="trend positive"><i class="fa-solid fa-arrow-up"></i> 12% vs yesterday</p>
+                    </div>
+                </div>
+
+                <div class="card glass glow-card float-anim" style="animation-delay: -1s">
+                    <div class="card-icon red-bg magnetic">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Urgent Cases</h3>
+                        <div class="card-value skeleton" id="urgent-cases">0</div>
+                        <p class="trend negative"><i class="fa-solid fa-circle-exclamation"></i> Immediate attention</p>
+                    </div>
+                </div>
+
+                <div class="card glass glow-card float-anim breath-anim" style="animation-delay: -2s">
+                    <div class="card-icon orange-bg magnetic">
+                        <i class="fa-solid fa-user-nurse"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Needs Nurse Review</h3>
+                        <div class="card-value skeleton" id="nurse-review-count">0</div>
+                        <p class="trend neutral"><i class="fa-solid fa-clock"></i> Pending triage</p>
+                    </div>
+                </div>
+
+                <div class="card glass glow-card float-anim" style="animation-delay: -3s">
+                    <div class="card-icon green-bg magnetic">
+                        <i class="fa-solid fa-file-medical"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Completed Briefs</h3>
+                        <div class="card-value skeleton" id="completed-briefs">0</div>
+                        <p class="trend positive"><i class="fa-solid fa-check-double"></i> Ready for visit</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controls Section -->
+            <div class="controls-section stagger-3">
+                <div class="search-box glow-card">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="patient-search" type="text" placeholder="Search patients by name, ID, or condition...">
+                </div>
+                <div class="filter-group glow-card glass">
+                    <button class="filter-btn active magnetic btn-ripple" data-filter="All">All</button>
+                    <button class="filter-btn magnetic btn-ripple" data-filter="Routine">Routine</button>
+                    <button class="filter-btn magnetic btn-ripple" data-filter="Same-Day">Same Day</button>
+                    <button class="filter-btn magnetic btn-ripple" data-filter="Urgent">Urgent</button>
+                    <button class="filter-btn magnetic btn-ripple" data-filter="Needs Nurse Review">Needs Nurse Review</button>
+                </div>
+            </div>
+
+            <!-- Patient Table -->
+            <div class="panel table-panel glass glow-card stagger-4">
+                <div class="panel-header">
+                    <h3>Patient Queue</h3>
+                    <div class="panel-actions"><span id="last-updated" class="last-updated">Not synced</span><button id="refresh-data-btn" class="btn-text btn-ripple magnetic" data-tooltip="Refresh live data"><i class="fa-solid fa-rotate"></i> Refresh</button><button id="export-csv-btn" class="btn-text btn-ripple magnetic ai-glow-btn" data-tooltip="Download CSV"><i class="fa-solid fa-download"></i> Export</button></div>
+                </div>
+                <div class="panel-body table-responsive">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Age</th>
+                                <th>Chief Complaint</th>
+                                <th>Urgency</th>
+                                <th>Specialty</th>
+                                <th>AI Confidence</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-table-body">
+                            <tr><td colspan="8" class="empty-state">Loading patient data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bottom Grid -->
+            <div class="bottom-grid stagger-5">
+                <!-- Specialty Distribution -->
+                <div class="panel chart-panel glass glow-card">
+                    <div class="panel-header">
+                        <h3>Specialty Distribution</h3>
+                        <i class="fa-solid fa-chart-pie text-muted"></i>
+                    </div>
+                    <div class="panel-body flex-center">
+                        <div class="donut-chart-container skeleton">
+                            <div class="donut-chart" id="animated-donut">
+                                <div class="donut-center">
+                                    <span class="counter" id="specialty-total">0</span>
+                                    <small>Total</small>
+                                </div>
+                            </div>
+                            <div class="chart-legend" id="specialty-legend"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Needs Nurse Review -->
+                <div class="panel review-panel glass glow-card">
+                    <div class="panel-header warning-header">
+                        <h3><i class="fa-solid fa-triangle-exclamation"></i> Needs Nurse Review</h3>
+                        <span class="count-badge pulse-badge" id="review-case-count">0 Cases</span>
+                    </div>
+                    <div class="panel-body review-list" id="review-list">
+                        <div class="empty-state">No nurse-review cases.</div>
+                    </div>
+                </div>
+
+                <!-- Doctor Brief Preview -->
+                <div class="panel brief-panel glass glow-card">
+                    <div class="panel-header">
+                        <h3>Doctor Brief Preview</h3>
+                        <button class="btn-icon btn-ripple magnetic" data-tooltip="Expand to full screen"><i class="fa-solid fa-expand"></i></button>
+                    </div>
+                    <div class="panel-body brief-content skeleton" id="brief-container">
+                        <div class="brief-header">
+                            <h4 id="brief-name">Rahul Verma</h4>
+                            <span class="brief-id" id="brief-id">Select a patient</span>
+                        </div>
+                        <div class="brief-grid">
+                            <div class="brief-group">
+                                <label>Chief Complaint</label>
+                                <p id="brief-cc">Severe chest pain radiating to left arm</p>
+                            </div>
+                            <div class="brief-group">
+                                <label>Duration</label>
+                                <p id="brief-duration">—</p>
+                            </div>
+                            <div class="brief-group">
+                                <label>Severity</label>
+                                <p class="text-danger" id="brief-severity">—</p>
+                            </div>
+                        </div>
+                        <div class="brief-row">
+                            <div class="brief-group">
+                                <label>Medications</label>
+                                <p id="brief-medications">—</p>
+                            </div>
+                            <div class="brief-group">
+                                <label>Allergies</label>
+                                <p id="brief-allergies">—</p>
+                            </div>
+                        </div>
+                        <div class="brief-ai-summary ai-neon-glow">
+                            <label><i class="fa-solid fa-robot pulse-icon"></i> AI Summary</label>
+                            <p id="brief-summary">Choose “View Brief” from a patient row to preview the generated doctor brief.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+    <script type="module">
+        import { auth, signOut } from './firebase-config.js';
+        
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                try {
+                    await signOut(auth);
+                    window.location.href = 'login.html';
+                } catch (error) {
+                    console.error("Logout Error:", error);
+                    if (window.showToast) window.showToast('Failed to logout', 'error');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

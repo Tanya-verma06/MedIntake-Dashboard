@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedIntake - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        .auth-header { margin-bottom: 30px; }
+        .auth-logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; cursor: pointer; }
+        .auth-logo h1 { font-size: 32px; font-weight: 700; color: var(--text-main); }
+        .auth-header p { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+        .auth-form { display: flex; flex-direction: column; gap: 20px; text-align: left; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; position: relative; }
+        .input-group label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+        .auth-input { 
+            width: 100%; padding: 14px 16px; border-radius: var(--radius-md); 
+            background: var(--surface-solid); border: 1px solid var(--border-color); 
+            color: var(--text-main); font-size: 15px; font-weight: 500; 
+            transition: all 0.3s var(--anim-spring); 
+        }
+        .auth-input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2); outline: none; }
+        .password-toggle { position: absolute; right: 16px; top: 38px; color: var(--text-muted); background: none; border: none; cursor: pointer; padding: 4px; font-size: 16px; transition: color 0.3s;}
+        .password-toggle:hover { color: var(--primary-blue); }
+        .auth-options { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+        .auth-options label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); cursor: pointer; font-weight: 500; }
+        .auth-link { color: var(--primary-blue); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+        .auth-link:hover { color: var(--primary-blue-hover); }
+        .btn-auth {
+            background-color: var(--primary-blue); color: white; border: none; padding: 14px; 
+            border-radius: var(--radius-md); font-size: 16px; font-weight: 700; cursor: pointer; 
+            transition: all 0.3s; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+            margin-top: 10px; width: 100%;
+        }
+        .btn-auth:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(14, 165, 233, 0.4); }
+        .btn-auth:disabled { opacity: 0.7; cursor: not-allowed; }
+        .auth-footer { margin-top: 24px; font-size: 15px; color: var(--text-muted); font-weight: 500;}
+    </style>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card glass glow-card animate-slide-down">
+            <div class="auth-header">
+                <div class="auth-logo magnetic">
+                    <i class="fa-solid fa-heart-pulse pulse-icon" style="font-size: 32px;"></i>
+                    <h1>MedIntake</h1>
+                </div>
+                <p>Welcome back! Sign in to access your dashboard.</p>
+            </div>
+            
+            <form id="auth-form" class="auth-form" data-mode="login">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="auth-input" placeholder="dr.sharma@hospital.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="auth-input" placeholder="••••••••" required>
+                    <button type="button" id="toggle-password" class="password-toggle"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                
+                <div class="auth-options">
+                    <label><input type="checkbox" id="remember" checked> Remember me</label>
+                    <a href="#" id="forgot-password" class="auth-link">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" id="submit-btn" class="btn-auth ai-glow-btn magnetic">Sign In</button>
+            </form>
+            
+            <div class="auth-footer">
+                Don't have an account? <a href="signup.html" class="auth-link">Sign up</a>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast-container"></div>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>
